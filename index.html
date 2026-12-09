@@ -1,12 +1,41 @@
 <!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Studio app</title>
-    </head>
-    <body>
-        <div id="app"></div>
-        <script type="module" src="/src/main.js"></script>
-    </body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Market Hours</title>
+  </head>
+  <body>
+    <main id="widget" aria-label="Global market hours">
+      <header class="head">
+        <h1>Market hours</h1>
+        <span id="summary" class="badge" aria-live="polite"></span>
+      </header>
+      <div class="body">
+        <section id="state-loading" class="state-panel is-visible" aria-label="Loading">
+          <div class="skeleton"></div>
+          <div class="skeleton"></div>
+          <div class="skeleton"></div>
+          <div class="skeleton"></div>
+        </section>
+        <section id="state-empty" class="state-panel center" aria-label="No markets">
+          <p>No markets to show yet.</p>
+          <button type="button" class="btn" data-action="retry">Reload markets</button>
+        </section>
+        <section id="state-error" class="state-panel center" role="alert" aria-label="Error">
+          <p>Couldn’t work out market times.</p>
+          <button type="button" class="btn" data-action="retry">Retry</button>
+        </section>
+        <section id="state-data" class="state-panel" aria-label="Market status">
+          <div class="hero">
+            <span id="hero-count" class="hero-count"></span>
+            <span id="hero-next" class="hero-next"></span>
+          </div>
+          <p id="focus-note" class="focus-note"></p>
+          <ul id="market-list" class="market-list"></ul>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
 </html>
